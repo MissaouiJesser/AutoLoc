@@ -6,7 +6,9 @@ import tn.esprit.autoloc.domain.Maintenance;
 import tn.esprit.autoloc.repository.MaintenanceRepository;
 import tn.esprit.autoloc.service.interfaces.IMaintenanceService;
 
+import java.time.LocalDate;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Service
@@ -29,14 +31,16 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     public Maintenance addMaintenance(Maintenance maintenance) {
         return maintenanceRepository.save(maintenance);
     }
-
     @Override
     public void removeMaintenance(Long maintenanceId) {
         maintenanceRepository.deleteById(maintenanceId);
     }
-
     @Override
     public Maintenance modifyMaintenance(Maintenance maintenance) {
         return maintenanceRepository.save(maintenance);
+    }
+    @Override
+    public List<Maintenance> retrieveMaintenancesDateFinBetween(LocalDate date1, LocalDate date2) {
+        return maintenanceRepository.findByDateFinBetween(date1, date2);
     }
 }

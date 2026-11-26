@@ -19,10 +19,8 @@ public class Equipement {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idEquipement;
-
-    @Column(nullable = false, length = 100)
     private String libelle;
 
-    @ManyToMany(mappedBy = "equipements", cascade = CascadeType.PERSIST)
+    @ManyToMany(mappedBy = "equipements", cascade = CascadeType.ALL)
     private Set<Vehicule> vehicules;
 }

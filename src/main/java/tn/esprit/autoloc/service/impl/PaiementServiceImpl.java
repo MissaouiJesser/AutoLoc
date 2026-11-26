@@ -19,22 +19,18 @@ public class PaiementServiceImpl implements IPaiementService {
     public Set<Paiement> retrieveAllPaiements() {
         return new HashSet<>(paiementRepository.findAll());
     }
-
     @Override
     public Paiement retrievePaiement(Long paiementId) {
         return paiementRepository.findById(paiementId).get();
     }
-
     @Override
     public Paiement addPaiement(Paiement paiement) {
         return paiementRepository.save(paiement);
     }
-
     @Override
     public void removePaiement(Long paiementId) {
         paiementRepository.deleteById(paiementId);
     }
-
     @Override
     public Paiement modifyPaiement(Paiement paiement) {
         return paiementRepository.save(paiement);
